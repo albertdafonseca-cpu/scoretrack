@@ -22,7 +22,8 @@ n'en recopie que les règles qui se paient cher quand on les oublie.
   `st:<APP_ID>:…` changeraient, et toutes les parties enregistrées seraient
   perdues.
 - Le **modèle payant** (gratuit de 1 à 4 joueurs, licence Pro à 4,99 € en
-  achat unique), le prix et ce que verrouille la version gratuite
+  achat unique, **3 appareils par licence**, 3 libérations par 30 jours,
+  contrôle tous les 30 jours et app complète hors ligne), le prix et ce que verrouille la version gratuite
   (`src/js/light-lock.js`) sont des **décisions de l'utilisateur** : n'en rien
   changer sans sa demande.
 - **Daltonisme** : palette bleu/orange (Okabe-Ito), toujours doublée d'un repère
@@ -38,9 +39,10 @@ n'en recopie que les règles qui se paient cher quand on les oublie.
 
 ## Secrets
 
-Jamais dans le dépôt. `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID` et
-`LICENCE_PRIVATE_KEY` vivent dans les variables d'environnement des projets
-Vercel. La clé privée de licence est aussi dans `~/.scoretrack/licence-privee.pem`
+Jamais dans le dépôt. `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`,
+`LICENCE_PRIVATE_KEY` et les accès Redis (`KV_REST_API_URL`,
+`KV_REST_API_TOKEN`, posés par l'intégration Upstash) vivent dans les
+variables d'environnement des projets Vercel. La clé privée de licence est aussi dans `~/.scoretrack/licence-privee.pem`
 sur le poste de l'utilisateur : **la perdre empêche d'émettre des licences, la
 divulguer permet d'en fabriquer.** Seule la clé PUBLIQUE est versionnée
 (`LICENCE_PUBKEY` de `variants/*.json`).

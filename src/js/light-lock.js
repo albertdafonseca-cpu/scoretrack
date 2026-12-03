@@ -1,5 +1,5 @@
 function _spop(){document.getElementById('pro-popup').classList.add('show');}
-function _hpop(){document.getElementById('pro-popup').classList.remove('show');}
+function _hpop(){document.getElementById('pro-popup').classList.remove('show');if(typeof _licenceReset==='function')_licenceReset();}
 function _lk(el){
   // Désactive visuellement et remplace les handlers par le popup
   if(!el||el._lkDone)return;
