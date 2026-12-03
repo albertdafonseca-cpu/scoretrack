@@ -2,8 +2,8 @@
 // Licences ScoreTrack Pro.
 //   node tools/licence.mjs init               crée la paire de clés (une seule fois) ; la clé privée
 //                                             va dans ~/.scoretrack/licence-privee.pem, jamais dans le dépôt
-//   node tools/licence.mjs offrir [note]      crée une licence offerte + son lien d'activation
-//                                             (pas à usage unique : voir « Offrir l'accès » de docs/PAIEMENT.md)
+//   node tools/licence.mjs offrir [note]      crée une licence offerte + son lien d'activation : une licence
+//                                             = 3 appareils au plus (voir « Offrir l'accès » de docs/PAIEMENT.md)
 //   node tools/licence.mjs verifier <clé>     vérifie une licence avec la clé publique du site
 // Clé privée lue dans LICENCE_PRIVATE_KEY, sinon dans ~/.scoretrack/licence-privee.pem.
 import { generateKeyPairSync, randomBytes } from 'node:crypto';
@@ -42,8 +42,8 @@ if (cmd === 'init') {
   console.log(`Licence offerte ${id}${rest.length ? ' — ' + rest.join(' ') : ''}`);
   console.log(`Clé : ${licence}`);
   console.log(`Lien d'activation : ${SITE}#licence=${licence}`);
-  console.log('Attention : ce lien n\'est pas à usage unique, quiconque l\'obtient peut l\'activer.');
-  console.log('Pour un accès à usage unique : code promo Stripe à 100 % limité à 1 utilisation (docs/PAIEMENT.md).');
+  console.log('Une licence = 3 appareils au plus : chaque activation prend une place (libérable depuis l\'app).');
+  console.log('À envoyer par un moyen privé : la première personne qui l\'active occupe les places.');
 } else if (cmd === 'verifier') {
   const p = verifyLicence(rest[0], sitePublicKey());
   console.log(p ? `Valide : ${JSON.stringify(p)}` : 'Invalide pour la clé publique du site.');

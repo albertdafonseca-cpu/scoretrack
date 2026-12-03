@@ -16,8 +16,11 @@ const XSS_NAME = '<img src=x onerror=alert(1)>';
 
 // Licence Pro valide, signée avec la clé de test de playwright.config.js (le site de test est
 // construit avec la clé publique correspondante) ; injectée avant chaque page sauf si une licence existe
-const { signLicence } = require('../../../api/_licence.js');
+// Avec son jeton d'appareil (ST2) récent : pas de contrôle des 30 jours pendant les tests
+const { signLicence, signDeviceToken } = require('../../../api/_licence.js');
 const LICENCE = signLicence({ v: 1, id: 'gift-e2e', iat: 1 }, process.env.TEST_LICENCE_PRIVKEY);
+const DEVICE = 'e2eDeviceIdentifier000'; // 22 caractères, comme un vrai identifiant
+const TOKEN = signDeviceToken({ v: 2, lic: 'gift-e2e', dev: DEVICE, iat: Math.floor(Date.now() / 1000) }, process.env.TEST_LICENCE_PRIVKEY);
 
 // Fixture `page` enrichie : collecte erreurs console, réponses HTTP >= 400,
 // requêtes tierces et boîtes de dialogue (confirm accepté, le reste refusé).
@@ -43,7 +46,10 @@ const test = base.test.extend({
     page.problems = problems;
     page.external = external;
     page.dialogs = dialogs;
-    await page.addInitScript(([k, v]) => { if (localStorage.getItem(k) === null) localStorage.setItem(k, v); }, [`st:${APP.id}:licence`, LICENCE]);
+    await page.addInitScript(([p, lic, dev, tok]) => {
+      if (localStorage.getItem(p + 'licence') !== null) return;
+      localStorage.setItem(p + 'licence', lic); localStorage.setItem(p + 'device', dev); localStorage.setItem(p + 'licToken', tok);
+    }, [`st:${APP.id}:`, LICENCE, DEVICE, TOKEN]);
     await use(page);
   },
 });
@@ -171,4 +177,4 @@ async function focusCard(page, i) {
   }).toPass({ timeout: 7000 });
 }
 
-module.exports = { LICENCE, focusCard, test, expect, APP, XSS_NAME, seedStorage, storage, json, swReady, startGame, score, applyDelta, tapCard, openBar, setName, acceptPrivacyIfAsked, contrastByTheme };
+module.exports = { LICENCE, DEVICE, TOKEN, focusCard, test, expect, APP, XSS_NAME, seedStorage, storage, json, swReady, startGame, score, applyDelta, tapCard, openBar, setName, acceptPrivacyIfAsked, contrastByTheme };
